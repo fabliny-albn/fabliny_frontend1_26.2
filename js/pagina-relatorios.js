@@ -4,7 +4,7 @@
    Monta os indicadores, os relatórios de clientes e de compras, as
    mensagens de contato, a impressão e a exportação CSV. */
 
-import { exigirLogin, usuarioLogado } from "./auth.js";
+import { exigirLogin, usuarioLogado, encerrarSessao } from "./auth.js";
 import { iniciarPagina, mostrarToast, abrirDialogo, fecharDialogo } from "./ui.js";
 import {
     listarSomenteClientes,
@@ -574,6 +574,14 @@ function exibirMensagens() {
         `${textoQuantidade(naoLidas, "não lida", "não lidas")}.`;
 }
 
+/* ---------- sair ---------- */
+
+// Encerra a sessão do administrador e volta para o início do site.
+function sairDaConta() {
+    encerrarSessao("Você saiu da área administrativa.");
+    window.location.href = "index.html";
+}
+
 /* ---------- inicio ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -584,6 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
     iniciarPagina();
     atualizarEmissao(usuario);
     document.getElementById("imprimir-relatorio").addEventListener("click", imprimirRelatorio);
+    document.getElementById("sair-admin").addEventListener("click", sairDaConta);
     configurarClientes();
     configurarCompras();
     exibirIndicadores();

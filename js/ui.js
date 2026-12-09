@@ -161,14 +161,16 @@ function temaAtual() {
     return TEMA_CLARO;
 }
 
-// Escreve no botão o tema que ele vai ativar.
+// Mostra no botão o ícone do tema que ele vai ativar (sol = claro, lua = escuro).
 function atualizarBotaoTema(botao) {
     if (temaAtual() === TEMA_ESCURO) {
-        botao.textContent = "Tema claro";
+        botao.textContent = "☀️";
         botao.setAttribute("aria-label", "Usar o tema claro");
+        botao.title = "Usar o tema claro";
     } else {
-        botao.textContent = "Tema escuro";
+        botao.textContent = "🌙";
         botao.setAttribute("aria-label", "Usar o tema escuro");
+        botao.title = "Usar o tema escuro";
     }
 }
 
